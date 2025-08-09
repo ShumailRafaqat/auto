@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>5 Dropdown Form</title>
+  <style>
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
+      padding: 24px;
+      background:#f7f7fb;
+      color:#111;
+    }
+    .container{
+      max-width:600px;
+      margin:0 auto;
+      background:#fff;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+    h1{font-size:20px; margin-bottom:12px; text-align:center}
+    .field{margin-bottom:14px; display:flex; flex-direction:column;}
+    label{margin-bottom:6px; font-weight:600}
+    select{
+      padding:8px 10px;
+      border:1px solid #d0d6df;
+      border-radius:6px;
+      font-size:15px;
+    }
+    button{
+      margin-top:8px;
+      padding:10px 14px;
+      border: none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      background:#2563eb;
+      color:white;
+    }
+    .result{margin-top:12px; padding:10px; background:#eef2ff; border-radius:8px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Form — 5 Dropdowns</h1>
+
+    <form id="myForm">
+      <div class="field">
+        <label for="select1">Dropdown 1</label>
+        <select id="select1" name="select1" required>
+          <option value="">-- Select --</option>
+          <option value="opt1a">Option 1A</option>
+          <option value="opt1b">Option 1B</option>
+          <option value="opt1c">Option 1C</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="select2">Dropdown 2</label>
+        <select id="select2" name="select2" required>
+          <option value="">-- Select --</option>
+          <option value="opt2a">Option 2A</option>
+          <option value="opt2b">Option 2B</option>
+          <option value="opt2c">Option 2C</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="select3">Dropdown 3</label>
+        <select id="select3" name="select3" required>
+          <option value="">-- Select --</option>
+          <option value="opt3a">Option 3A</option>
+          <option value="opt3b">Option 3B</option>
+          <option value="opt3c">Option 3C</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="select4">Dropdown 4</label>
+        <select id="select4" name="select4" required>
+          <option value="">-- Select --</option>
+          <option value="opt4a">Option 4A</option>
+          <option value="opt4b">Option 4B</option>
+          <option value="opt4c">Option 4C</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="select5">Dropdown 5</label>
+        <select id="select5" name="select5" required>
+          <option value="">-- Select --</option>
+          <option value="opt5a">Option 5A</option>
+          <option value="opt5b">Option 5B</option>
+          <option value="opt5c">Option 5C</option>
+        </select>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="output" class="result" style="display:none"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('myForm');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault(); // page reload rokta hai
+      const data = new FormData(form);
+      const values = [];
+      for (const [name, value] of data.entries()){
+        values.push(`${name}: ${value || 'None'}`);
+      }
+      // show result on page
+      output.style.display = 'block';
+      output.textContent = 'Selected values —\\n' + values.join('\\n');
+      // optional: alert
+      alert('Selected:\\n' + values.join('\\n'));
+    });
+  </script>
+</body>
+</html>
