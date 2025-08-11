@@ -1,123 +1,178 @@
 <!doctype html>
-<html lang="ur">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>5 Dropdown Form</title>
+  <title>Registration Form</title>
   <style>
-    body{
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
-      padding: 24px;
-      background:#f7f7fb;
-      color:#111;
+    :root{
+      --bg:#f9fafb;--card:#ffffff;--accent:#2563eb;--muted:#6b7280;--success:#16a34a
     }
-    .container{
-      max-width:600px;
-      margin:0 auto;
-      background:#fff;
-      padding:20px;
-      border-radius:10px;
-      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+    body{margin:0;background:linear-gradient(135deg,#dbeafe,#eff6ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .container{display:flex;gap:20px;max-width:1100px;width:100%}
+    .sidebar{flex:1;min-width:250px;background:var(--card);border-radius:12px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+    .sidebar h2{margin-top:0;font-size:18px;color:#1e293b}
+    .sidebar label{display:block;font-size:14px;margin:10px 0 4px}
+    select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff}
+    .card{flex:2;background:var(--card);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08);padding:32px}
+    h1{margin:0 0 12px;font-size:24px;color:#1e293b}
+    p.lead{margin:0 0 20px;color:var(--muted);font-size:15px}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:block;font-size:14px;color:#0f172a;margin-bottom:6px}
+    input[type="text"], input[type="date"], input[type="tel"]{
+      width:100%;padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;background:#fff;transition:border-color 0.2s
     }
-    h1{font-size:20px; margin-bottom:12px; text-align:center}
-    .field{margin-bottom:14px; display:flex; flex-direction:column;}
-    label{margin-bottom:6px; font-weight:600}
-    select{
-      padding:8px 10px;
-      border:1px solid #d0d6df;
-      border-radius:6px;
-      font-size:15px;
-    }
-    button{
-      margin-top:8px;
-      padding:10px 14px;
-      border: none;
-      border-radius:8px;
-      cursor:pointer;
-      font-weight:600;
-      background:#2563eb;
-      color:white;
-    }
-    .result{margin-top:12px; padding:10px; background:#eef2ff; border-radius:8px;}
+    input:focus, select:focus{border-color:var(--accent);outline:none}
+    .full{grid-column:1/-1}
+    .error{color:#dc2626;font-size:13px;margin-top:6px}
+    .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+    button{background:var(--accent);color:white;padding:10px 18px;border-radius:8px;border:0;font-weight:600;cursor:pointer;transition:background 0.2s}
+    button:hover{background:#1d4ed8}
+    button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    button.secondary:hover{background:#eff6ff}
+
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:100}
+    .modal{background:var(--card);padding:24px;border-radius:10px;max-width:400px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+    .modal h2{margin:0 0 10px;color:var(--success)}
+    .modal p{margin:0;color:var(--muted)}
+
+    @media (max-width:768px){.container{flex-direction:column}.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Form — 5 Dropdowns</h1>
+    <div class="sidebar">
+      <h2>Basic <Details></Details></h2>
+      <label for="country">Country</label>
+      <select id="country">
+        <option value="">Select Country</option>
+        <option>USA</option>
+        <option>Pakistan</option>
+        <option>UK</option>
+      </select>
 
-    <form id="myForm">
-      <div class="field">
-        <label for="select1">Dropdown 1</label>
-        <select id="select1" name="select1" required>
-          <option value="">-- Select --</option>
-          <option value="opt1a">Option 1A</option>
-          <option value="opt1b">Option 1B</option>
-          <option value="opt1c">Option 1C</option>
-        </select>
-      </div>
+      <label for="state">State/Province</label>
+      <select id="state">
+        <option value="">Select State/Province</option>
+        <option>California</option>
+        <option>Sindh</option>
+        <option>London</option>
+      </select>
 
-      <div class="field">
-        <label for="select2">Dropdown 2</label>
-        <select id="select2" name="select2" required>
-          <option value="">-- Select --</option>
-          <option value="opt2a">Option 2A</option>
-          <option value="opt2b">Option 2B</option>
-          <option value="opt2c">Option 2C</option>
-        </select>
-      </div>
+      <label for="plan">Policy Plan</label>
+      <select id="plan">
+        <option value="">Select Plan</option>
+        <option>Basic</option>
+        <option>Premium</option>
+        <option>Gold</option>
+      </select>
+    </div>
 
-      <div class="field">
-        <label for="select3">Dropdown 3</label>
-        <select id="select3" name="select3" required>
-          <option value="">-- Select --</option>
-          <option value="opt3a">Option 3A</option>
-          <option value="opt3b">Option 3B</option>
-          <option value="opt3c">Option 3C</option>
-        </select>
-      </div>
+    <div class="card">
+      <h1>Registration Form</h1>
+      <p class="lead">Please fill in your details below.</p>
 
-      <div class="field">
-        <label for="select4">Dropdown 4</label>
-        <select id="select4" name="select4" required>
-          <option value="">-- Select --</option>
-          <option value="opt4a">Option 4A</option>
-          <option value="opt4b">Option 4B</option>
-          <option value="opt4c">Option 4C</option>
-        </select>
-      </div>
+      <form id="mainForm" novalidate>
+        <div class="row">
+          <div>
+            <label for="firstName">First Name</label>
+            <input id="firstName" name="firstName" type="text" placeholder="e.g. John" required />
+            <div class="error" data-for="firstName"></div>
+          </div>
 
-      <div class="field">
-        <label for="select5">Dropdown 5</label>
-        <select id="select5" name="select5" required>
-          <option value="">-- Select --</option>
-          <option value="opt5a">Option 5A</option>
-          <option value="opt5b">Option 5B</option>
-          <option value="opt5c">Option 5C</option>
-        </select>
-      </div>
+          <div>
+            <label for="lastName">Last Name</label>
+            <input id="lastName" name="lastName" type="text" placeholder="e.g. Doe" required />
+            <div class="error" data-for="lastName"></div>
+          </div>
 
-      <button type="submit">Submit</button>
-    </form>
+          <div>
+            <label for="dob">Date of Birth</label>
+            <input id="dob" name="dob" type="date" required />
+            <div class="error" data-for="dob"></div>
+          </div>
 
-    <div id="output" class="result" style="display:none"></div>
+          <div>
+            <label for="zipcode">Zip Code (9 digits)</label>
+            <input id="zipcode" name="zipcode" type="tel" inputmode="numeric" placeholder="e.g. 123456789" maxlength="9" required />
+            <div class="error" data-for="zipcode"></div>
+          </div>
+
+          <div class="full">
+            <label for="policy">Primary Policy #</label>
+            <input id="policy" name="policy" type="text" placeholder="e.g. 2C18EV4QW66" required />
+            <div class="error" data-for="policy"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary" id="resetBtn">Reset</button>
+          <button type="submit" id="submitBtn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>✅ Form Submitted Successfully!</h2>
+      <p>Thank you — we have received your information.</p>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById('myForm');
-    const output = document.getElementById('output');
+    const form = document.getElementById('mainForm');
+    const modal = document.getElementById('modalBackdrop');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function showError(fieldName, message){
+      const el = document.querySelector(`.error[data-for="${fieldName}"]`);
+      if(el) el.textContent = message || '';
+    }
+
+    function clearErrors(){
+      document.querySelectorAll('.error').forEach(e=>e.textContent='');
+    }
+
+    function validate(){
+      clearErrors();
+      let ok = true;
+      const firstName = form.firstName.value.trim();
+      const lastName = form.lastName.value.trim();
+      const dob = form.dob.value;
+      const zipcode = form.zipcode.value.trim();
+      const policy = form.policy.value.trim();
+
+      if(!firstName){ showError('firstName','First name is required'); ok=false }
+      if(!lastName){ showError('lastName','Last name is required'); ok=false }
+      if(!dob){ showError('dob','Please select your date of birth'); ok=false }
+      if(!/^\d{9}$/.test(zipcode)){
+        showError('zipcode','Zip code must be exactly 9 digits'); ok=false }
+      if(!policy){ showError('policy','Primary policy number is required'); ok=false }
+
+      return ok;
+    }
 
     form.addEventListener('submit', function(e){
-      e.preventDefault(); // page reload rokta hai
-      const data = new FormData(form);
-      const values = [];
-      for (const [name, value] of data.entries()){
-        values.push(`${name}: ${value || 'None'}`);
-      }
-      // show result on page
-      output.style.display = 'block';
-      output.textContent = 'Selected values —\\n' + values.join('\\n');
-      // optional: alert
-      alert('Selected:\\n' + values.join('\\n'));
+      e.preventDefault();
+      if(!validate()) return;
+      modal.style.display = 'flex';
+      setTimeout(()=>{
+        modal.style.display = 'none';
+        form.reset();
+        clearErrors();
+      }, 2500);
+    });
+
+    resetBtn.addEventListener('click', ()=>{ form.reset(); clearErrors(); });
+
+    document.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        const name = inp.name;
+        const err = document.querySelector(`.error[data-for="${name}"]`);
+        if(err) err.textContent = '';
+      });
     });
   </script>
 </body>
